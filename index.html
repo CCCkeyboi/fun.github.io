@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="antialiased text-gray-900 bg-gray-50 dark:bg-zinc-950 dark:text-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>性癖心理倾向测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col transition-colors duration-300">
+    
+    <header class="w-full max-w-2xl mx-auto px-6 py-8 text-center pt-12">
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight mb-3">心理倾向探索</h1>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 rounded-full text-xs font-medium">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            <span>本测试仅供娱乐与自我探索，无医学诊断价值，不含不良内容。</span>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 pb-12">
+        <div class="w-full max-w-xl relative">
+            
+            <!-- Start View -->
+            <div id="view-start" class="view-section active flex flex-col items-center text-center p-8 bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-800">
+                <div class="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mb-6 text-brand-500">
+                    <i data-lucide="brain-circuit" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-4">准备好了解潜意识的自己了吗？</h2>
+                <p class="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed">
+                    本测试包含 20 道选择题，基于心理学偏好与人际互动模式设计，帮助你从纯心理视角探索内心隐秘的倾向。请凭直觉作答。
+                </p>
+                <button id="btn-start" class="w-full sm:w-auto px-8 py-3.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all active:scale-[0.98]">
+                    开始测试
+                </button>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="view-quiz" class="view-section hidden flex-col w-full bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <span id="progress-text" class="text-sm font-medium text-gray-500 dark:text-gray-400">1 / 20</span>
+                    <div class="w-2/3 h-1.5 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-brand-500 transition-all duration-300 ease-out" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <div class="min-h-[120px] mb-8">
+                    <h3 id="question-text" class="text-lg sm:text-xl font-medium leading-relaxed"></h3>
+                </div>
+
+                <div id="options-container" class="space-y-3 mb-8">
+                    <!-- Options injected here -->
+                </div>
+
+                <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-zinc-800">
+                    <button id="btn-prev" class="px-5 py-2.5 text-sm font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white disabled:opacity-30 transition-colors flex items-center gap-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> 上一题
+                    </button>
+                    <button id="btn-next" class="px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-100 disabled:opacity-30 transition-all flex items-center gap-2 active:scale-[0.98]">
+                        下一题 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result View -->
+            <div id="view-result" class="view-section hidden flex-col w-full bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-800 p-8 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider">你的心理倾向潜能</p>
+                <h2 id="result-title" class="text-3xl font-bold mb-6 text-brand-600 dark:text-brand-400"></h2>
+                
+                <div class="text-left space-y-6 mb-8">
+                    <div class="bg-gray-50 dark:bg-zinc-800/50 p-5 rounded-2xl">
+                        <h4 class="font-semibold mb-2 flex items-center gap-2">
+                            <i data-lucide="quote" class="w-4 h-4 text-brand-500"></i> 倾向定义
+                        </h4>
+                        <p id="result-definition" class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"></p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">性格分析</h4>
+                        <p id="result-personality" class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold mb-2">心理成因</h4>
+                        <p id="result-cause" class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <button id="btn-restart" class="w-full sm:w-auto mx-auto px-8 py-3.5 bg-gray-100 dark:bg-zinc-800 text-gray-900 dark:text-white font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重新测试
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
